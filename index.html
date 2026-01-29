@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VanEstetic | Clinica de Estetică & Laser</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            --promo-height: 40px;
+            --promo-bg: #F2B94B;
+            --promo-text: #1F2933;
+            --promo-cta: #2F80ED;
+            --bg-body: #FFFFFF;
+            --bg-soft: #FDF7F9;
+            --text-dark: #1A1A1A;
+            --text-gray: #555555;
+            --pink-main: #D81B60;
+            --pink-gradient: linear-gradient(135deg, #D81B60 0%, #FF4081 100%);
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Manrope', sans-serif;
+            --shadow-soft: 0 15px 40px rgba(216, 27, 96, 0.08);
+            --shadow-hover: 0 20px 50px rgba(216, 27, 96, 0.15);
+            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- 2. RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: var(--bg-body); 
+            color: var(--text-gray); 
+            font-family: var(--font-body); 
+            line-height: 1.7; 
+            overflow-x: hidden;
+            padding-top: calc(var(--promo-height) + env(safe-area-inset-top)); 
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-dark); text-transform: uppercase; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { width: 100%; display: block; }
+
+        /* --- 3. PROMO BAR --- */
+        .promo-bar {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--promo-height);
+            background: var(--promo-bg); color: var(--promo-text); font-weight: 400;
+            z-index: 9999; padding-top: env(safe-area-inset-top); border-bottom: 1px solid rgba(0,0,0,0.1);
+            font-size: 14px; opacity: 0; transform: translateY(-10px); transition: 0.4s ease;
+        }
+        .promo-bar.animated { opacity: 1; transform: translateY(0); }
+        .promo-desktop { display: flex; justify-content: space-between; align-items: center; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .btn-promo { background: var(--promo-cta); color: white !important; padding: 4px 14px; border-radius: 4px; font-weight: 400; font-size: 13px; }
+        .promo-mobile { display: none; height: 100%; padding: 0 10px; align-items: center; justify-content: space-between; font-size: 12px; }
+
+        /* --- 4. NAVIGATION --- */
+        nav {
+            position: fixed; top: calc(var(--promo-height) + env(safe-area-inset-top)); 
+            width: 100%; padding: 15px 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; height: 50px; align-items: center; z-index: 101; }
+        .logo img { height: 100%; width: auto; }
+        .nav-menu { display: flex; gap: 40px; }
+        .nav-menu a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); font-weight: 500; }
+        .mobile-menu-btn { display: none; font-size: 28px; cursor: pointer; z-index: 101; color: var(--text-dark); }
+
+        /* --- 5. UI UTILITIES --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .pink-text { background: var(--pink-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        
+        .btn-pink {
+            display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px;
+            background: var(--pink-gradient); color: #FFF; text-transform: uppercase;
+            font-size: 0.8rem; letter-spacing: 2px; border-radius: 50px; font-weight: 600;
+            box-shadow: 0 10px 20px rgba(216, 27, 96, 0.3); transition: 0.4s var(--ease-luxury);
+        }
+        .btn-outline {
+            display: inline-flex; align-items: center; padding: 14px 32px;
+            border: 1px solid var(--pink-main); color: var(--pink-main); text-transform: uppercase;
+            font-size: 0.8rem; letter-spacing: 2px; border-radius: 50px; font-weight: 600;
+        }
+
+        /* --- 6. HERO --- */
+        .hero { height: calc(100vh - var(--promo-height)); display: grid; grid-template-columns: 1fr 1fr; background: #FFF; position: relative; overflow: hidden; }
+        .hero-text-side { display: flex; flex-direction: column; justify-content: center; padding: 0 5% 0 10%; z-index: 2; }
+        .hero-img-side { background: url('hero.jpg') center/cover; position: relative; }
+        .hero-img-side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #FFFFFF 0%, transparent 20%); }
+        .hero-tag { display: inline-block; margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 3px; color: var(--pink-main); font-weight: 700; }
+        .hero-title { font-size: 4rem; line-height: 1.1; margin-bottom: 30px; }
+
+        /* --- 7. SERVICES & SLIDER --- */
+        .services { padding: 120px 0; background: #FFF; }
+        .section-head { text-align: center; margin-bottom: 80px; }
+        .section-head h2 { font-size: 2.8rem; margin-bottom: 15px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card {
+            background: #FFF; border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow-soft); border: 1px solid #F0F0F0;
+            display: flex; flex-direction: column; height: 100%; transition: 0.4s;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .card-img { height: 280px; width: 100%; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .service-card:hover .card-img img { transform: scale(1.1); }
+        .card-content { padding: 35px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-content h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .link-arrow { color: var(--pink-main); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; margin-top: auto; }
+
+        .slider-dots { display: none; justify-content: center; gap: 8px; margin-top: 30px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #DDD; transition: 0.3s; }
+        .dot.active { background: var(--pink-main); width: 24px; border-radius: 4px; }
+
+        /* --- 8. TRUST & TECH --- */
+        .trust-bar { background: var(--bg-soft); padding: 60px 0; text-align: center; }
+        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .trust-item i { font-size: 2.5rem; color: var(--pink-main); margin-bottom: 15px; }
+
+        .tech-section { padding: 100px 0; background: var(--bg-soft); }
+        .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .tech-visual img { border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+        .tech-list { list-style: none; }
+        .tech-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 1.05rem; color: var(--text-dark); }
+        .tech-list i { color: var(--pink-main); }
+
+        .reviews { padding: 120px 0; text-align: center; background: #FFF; }
+        .review-box { max-width: 800px; margin: 0 auto; padding: 60px; border-radius: 20px; box-shadow: var(--shadow-soft); border: 1px solid rgba(216, 27, 96, 0.1); }
+        .quote { font-size: 1.4rem; font-style: italic; color: var(--text-dark); margin-bottom: 30px; font-family: var(--font-display); }
+
+        /* --- 9. FOOTER --- */
+        footer { background: #111; color: #FFF; padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { width: 140px; margin-bottom: 20px; filter: brightness(0) invert(1); }
+        .footer h4 { color: #FFF; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer p, .footer a { color: #CCC; display: block; margin-bottom: 12px; font-size: 0.95rem; }
+        .footer-map { width: 100%; height: 200px; border-radius: 12px; overflow: hidden; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 24px; right: 24px; z-index: 10000;
+            width: 56px; height: 56px; background: #25D366; color: #FFF;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+
+        /* --- 10. MOBILE OPTIMIZATIONS --- */
+        @media (max-width: 900px) {
+            .promo-desktop { display: none; }
+            .promo-mobile { display: flex; }
+            
+            nav { top: var(--promo-height); padding: 10px 0; }
+            .logo { height: 35px; }
+            .mobile-menu-btn { display: block; }
+            .nav-menu {
+                position: absolute; top: 100%; left: 0; width: 100%; background: #FFF; padding: 20px;
+                flex-direction: column; gap: 20px; opacity: 0; pointer-events: none; transform: translateY(-10px); transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-top: 1px solid #f0f0f0;
+            }
+            .nav-menu.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+            .nav-wrap .btn-pink { display: none; }
+
+            /* Hero Mobile */
+            .hero { display: flex; flex-direction: column; height: auto; }
+            .hero-img-side { height: 45vh; order: -1; background-image: url('heromob.jpg'); }
+            .hero-img-side::after { display: none; }
+            .hero-text-side { 
+                padding: 40px 24px; text-align: center; margin-top: -40px; 
+                background: #FFF; border-radius: 30px 30px 0 0; z-index: 5;
+            }
+            .hero-title { font-size: 2.2rem; }
+            .hero-text-side .btn-pink, .hero-text-side .btn-outline { width: 100%; justify-content: center; }
+
+            /* Typography Adjustments */
+            .section-head h2 { font-size: 1.8rem; } /* Servicii Premium smaller */
+            .tech-info h2 { font-size: 1.6rem !important; } /* Laser title smaller */
+            .quote { font-size: 1.1rem; } /* Review text smaller */
+
+            /* SWIPEABLE SERVICES SLIDER */
+            .services-grid {
+                display: flex;
+                overflow-x: scroll;
+                scroll-snap-type: x mandatory;
+                gap: 20px;
+                padding: 20px 24px;
+                margin: 0 -24px; 
+                scrollbar-width: none; 
+            }
+            .services-grid::-webkit-scrollbar { display: none; }
+            
+            .service-card {
+                min-width: calc(100vw - 48px);
+                scroll-snap-align: center;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            }
+            .slider-dots { display: flex; }
+
+            /* Grid Collapses */
+            .trust-grid { grid-template-columns: 1fr 1fr; }
+            .tech-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .tech-visual { order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-bar">
+        <div class="promo-desktop">
+            <span>Concept demo • Dezvoltat de sky.ro • <a href="tel:+40720088880">+4 0720 088 880</a></span>
+            <a class="btn-promo" href="https://wa.me/40720088880">WhatsApp</a>
+        </div>
+        <div class="promo-mobile">
+            <div class="promo-left">Concept demo</div>
+            <div class="promo-right"><a href="tel:+40720088880">+4 0720 088 880</a></div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="VanEstetic">
+            </a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="ph ph-list"></i>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#services" onclick="toggleMenu()">Servicii</a>
+                <a href="#tech" onclick="toggleMenu()">Tehnologie</a>
+                <a href="#reviews" onclick="toggleMenu()">Recenzii</a>
+                <a href="#contact" onclick="toggleMenu()">Contact</a>
+            </div>
+            <a href="tel:0742555655" class="btn-pink">
+                <i class="ph-bold ph-phone"></i> 0742 555 655
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text-side">
+            <span class="hero-tag">Șoseaua Mihai Bravu 12</span>
+            <h1 class="hero-title">REDESCOPERĂ <br><span class="pink-text">FRUMUSEȚEA.</span></h1>
+            <p style="margin-bottom:30px;">Epilare definitivă, remodelare corporală și tratamente faciale avansate. Experiență premium.</p>
+            <div style="display:flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#services" class="btn-pink">Vezi Tratamente</a>
+                <a href="#contact" class="btn-outline">Programare</a>
+            </div>
+        </div>
+        <div class="hero-img-side"></div>
+    </section>
+
+    <div class="trust-bar">
+        <div class="container trust-grid">
+            <div class="trust-item">
+                <i class="ph ph-star-four"></i>
+                <h4>5.0 Rating</h4>
+                <p>Google Reviews</p>
+            </div>
+            <div class="trust-item">
+                <i class="ph ph-shield-check"></i>
+                <h4>Certificat</h4>
+                <p>Aparatură Medicală</p>
+            </div>
+            <div class="trust-item">
+                <i class="ph ph-snowflake"></i>
+                <h4>Fără Durere</h4>
+                <p>Tehnologie Cooling</p>
+            </div>
+            <div class="trust-item">
+                <i class="ph ph-certificate"></i>
+                <h4>Experți</h4>
+                <p>Echipă Calificată</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-head">
+                <span style="color:var(--pink-main); font-weight:700; letter-spacing:2px;">CLINICA TA</span>
+                <h2>SERVICII <span class="pink-text">PREMIUM</span></h2>
+            </div>
+            
+            <div class="services-grid" id="serviceGrid">
+                <div class="service-card">
+                    <div class="card-img"><img src="epilare.jpg" alt="Epilare"></div>
+                    <div class="card-content">
+                        <h3>Epilare Definitivă</h3>
+                        <p>Tehnologie laser cu 3 lungimi de undă pentru o piele fină permanent.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><img src="rejuvenare.jpg" alt="Rejuvenare"></div>
+                    <div class="card-content">
+                        <h3>Rejuvenare Facială</h3>
+                        <p>Tratamente laser și microneedling pentru stimularea colagenului.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><img src="remodelare.jpg" alt="Remodelare"></div>
+                    <div class="card-content">
+                        <h3>Remodelare Corporală</h3>
+                        <p>Slăbire localizată și tonifiere prin radiofrecvență și cavitație.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><img src="tratamente.jpg" alt="Tratamente Faciale"></div>
+                    <div class="card-content">
+                        <h3>Tratamente Faciale</h3>
+                        <p>Curățare profundă, hidratare intensă și peeling-uri personalizate.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><img src="tatuaje.jpg" alt="Tatuaje"></div>
+                    <div class="card-content">
+                        <h3>Îndepărtare Tatuaje</h3>
+                        <p>Laser Pico pentru eliminarea eficientă a tatuajelor nedorite.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><img src="masaj.jpg" alt="Masaj"></div>
+                    <div class="card-content">
+                        <h3>Masaj Profesional</h3>
+                        <p>Masaj de relaxare, terapeutic și anticelulitic pentru refacere.</p>
+                        <a href="#" class="link-arrow">Detalii <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-dots" id="sliderDots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="tech-section">
+        <div class="container tech-grid">
+            <div class="tech-info">
+                <span class="pink-text" style="font-weight:700; letter-spacing:2px;">INOVAȚIE</span>
+                <h2>Laser de Ultimă Generație</h2>
+                <p style="margin: 20px 0 30px;">Platforma noastră utilizează tehnologie de vârf pentru siguranță și confort.</p>
+                <ul class="tech-list">
+                    <li><i class="ph-fill ph-check-circle"></i> Fără durere (Sistem Cooling)</li>
+                    <li><i class="ph-fill ph-check-circle"></i> Eficient pe pielea bronzată</li>
+                    <li><i class="ph-fill ph-check-circle"></i> Rezultate rapide</li>
+                </ul>
+                <a href="#contact" class="btn-pink" style="margin-top:30px;">Programare</a>
+            </div>
+            <div class="tech-visual"><img src="laser.jpg" alt="Laser"></div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="review-box">
+                <div style="color:#FFC107; font-size:1.5rem; margin-bottom:20px;">★★★★★</div>
+                <p class="quote">"Un salon minunat, curat și cu personal drăguț și profesionist. Revin cu drag și recomand cu toată încrederea."</p>
+                <p style="font-weight:700; text-transform:uppercase; letter-spacing:1px;">Adriana Gheorghița</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="logo.png" alt="VanEstetic" class="footer-logo">
+                    <p>Clinica ta de estetică și laser în București. Rezultate reale, siguranță și confort.</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <a href="tel:0742555655" style="font-weight:700; font-size:1.1rem;">0742 555 655</a>
+                    <p>contact@vanestetic.ro</p>
+                    <p>Șoseaua Mihai Bravu 12</p>
+                </div>
+                <div>
+                    <h4>Program</h4>
+                    <p>Luni - Vineri: 10:00 - 20:00</p>
+                    <p>Sâmbătă: 10:00 - 16:00</p>
+                </div>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.8!2d26.1!3d44.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDI0JzAwLjAiTiAyNsKwMDYnMDAuMCJF!5e0!3m2!1sen!2sro!4v1" style="border:0; width:100%; height:100%;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:40px; border-top:1px solid #222; font-size:0.8rem; color:#666;">
+                <p>© 2026 VanEstetic. All rights reserved. Crafted by sky.ro</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/40720088880" target="_blank" class="whatsapp-float">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+            const icon = document.querySelector('.mobile-menu-btn i');
+            icon.classList.toggle('ph-list');
+            icon.classList.toggle('ph-x');
+        }
+
+        // Dot Highlighting Logic
+        const grid = document.getElementById('serviceGrid');
+        const dots = document.querySelectorAll('.dot');
+        
+        grid.addEventListener('scroll', () => {
+            const cardWidth = grid.querySelector('.service-card').offsetWidth + 20; // card + gap
+            const scrollIndex = Math.round(grid.scrollLeft / cardWidth);
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === scrollIndex);
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                document.querySelector('.promo-bar').classList.add('animated');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
